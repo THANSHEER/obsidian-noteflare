@@ -1,11 +1,10 @@
 import { App, setIcon } from 'obsidian';
 import {
   GITHUB_ISSUES_URL,
+  GITHUB_NEW_ISSUE_URL,
   GITHUB_REPO_URL,
-  KOFI_URL,
 } from '../../core/constants';
-import { featureRequestFormUrl } from '../../api/geekstashApi';
-import { FeedbackModal } from './feedbackModal';
+import { renderBuyMeACoffeeButton } from './bmcWidget';
 import {
   MERMAID_FLOW_PLUGIN_ID,
   OMNICHAT_PLUGIN_ID,
@@ -19,9 +18,9 @@ export interface SupportCardOptions {
 
 /**
  * Renders the modern Support & Feedback card matching the design:
- * Top: Pill buttons for official Ko-fi support and "Star on GitHub".
+ * Top: Pill buttons for Buy Me a Coffee support and "Star on GitHub".
  * Middle: Other Obsidian plugins ("Mermaid Flow", "OmniChat") opening inside Obsidian.
- * Bottom: Centered dot-separated links ("Give feedback", "Request a feature", "GitHub issues", "Changelog").
+ * Bottom: Centered dot-separated links ("Report a bug", "GitHub issues", "View changelog").
  */
 export function renderSupportCard(
   container: HTMLElement,
@@ -30,28 +29,10 @@ export function renderSupportCard(
 ): HTMLElement {
   const card = container.createDiv({ cls: 'nf-support-card' });
 
-  // Top row: Pill buttons (Ko-fi sponsor and Star on GitHub)
+  // Top row: Pill buttons (Buy Me a Coffee and Star on GitHub)
   const pillsRow = card.createDiv({ cls: 'nf-support-pills' });
 
-  // Ko-fi official branded button (real Ko-fi image from their CDN)
-  const kofiLink = pillsRow.createEl('a', {
-    cls: 'nf-support-pill-kofi-img',
-    href: KOFI_URL,
-    attr: { target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Support the project on Ko-fi' },
-  });
-  kofiLink.createEl('img', {
-    attr: {
-      src: 'https://storage.ko-fi.com/cdn/kofi3.png?v=6',
-      alt: 'Buy Me a Coffee at ko-fi.com',
-      height: '36',
-      style: 'border:0px;height:36px;',
-      border: '0',
-    },
-  });
-  kofiLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.open(KOFI_URL, '_blank');
-  });
+  renderBuyMeACoffeeButton(pillsRow);
 
   // Star on GitHub pill
   const starBtn = pillsRow.createEl('a', {
@@ -110,35 +91,21 @@ export function renderSupportCard(
   // Bottom row: Text links with dots
   const linksRow = card.createDiv({ cls: 'nf-support-links' });
 
-  // 1. Give feedback
-  const feedbackLink = linksRow.createEl('a', {
+  // 1. Report a bug / Create GitHub issue
+  const reportBugLink = linksRow.createEl('a', {
     cls: 'nf-support-link',
-    text: 'Give feedback',
-    href: '#',
-    attr: { role: 'button' },
-  });
-  feedbackLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    new FeedbackModal(app, 'general').open();
-  });
-
-  linksRow.createSpan({ cls: 'nf-dot-sep', text: '·' });
-
-  // 2. Request a feature
-  const featureLink = linksRow.createEl('a', {
-    cls: 'nf-support-link',
-    text: 'Request a feature',
-    href: featureRequestFormUrl(),
+    text: 'Report a bug',
+    href: GITHUB_NEW_ISSUE_URL,
     attr: { target: '_blank', rel: 'noopener noreferrer' },
   });
-  featureLink.addEventListener('click', (e) => {
+  reportBugLink.addEventListener('click', (e) => {
     e.preventDefault();
-    window.open(featureRequestFormUrl(), '_blank');
+    window.open(GITHUB_NEW_ISSUE_URL, '_blank');
   });
 
   linksRow.createSpan({ cls: 'nf-dot-sep', text: '·' });
 
-  // 3. GitHub issues
+  // 2. GitHub issues
   const issuesLink = linksRow.createEl('a', {
     cls: 'nf-support-link',
     text: 'GitHub issues',
@@ -150,7 +117,7 @@ export function renderSupportCard(
     window.open(GITHUB_ISSUES_URL, '_blank');
   });
 
-  // 4. Optional Changelog link
+  // 3. Optional Changelog link
   if (options?.onOpenChangelog) {
     linksRow.createSpan({ cls: 'nf-dot-sep', text: '·' });
     const changelogLink = linksRow.createEl('a', {

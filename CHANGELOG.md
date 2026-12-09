@@ -5,6 +5,17 @@ All notable changes to NoteFlare are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.5] - 2026-12-09
+
+### Changed
+- **GitHub Issues & Feedback**: Removed all `geekstash.dev` web/contact form links and modals; replaced bug reporting and feature requests with direct GitHub Issues creation (`issues/new`).
+- **Buy Me a Coffee Support**: Replaced Ko-fi and removed GitHub Sponsors across Settings, What's New modal, `manifest.json`, and `README.md`, using the Buy Me a Coffee support button (`thanshi26`).
+- **Improved Post-Update Changelog UI**: Redesigned the What's New modal so release notes appear cleanly first, followed by a dedicated support card with Buy Me a Coffee, Star on GitHub, and a direct GitHub issue link.
+- **GitHub Pages Site (`site/`)**: Replaced the static site with the `brief2motion` landing template tailored for NoteFlare, updated `changelog.html`, `privacy.html`, `sitemap.html`, and `sitemap.xml`, and added `.github/workflows/pages.yml`.
+- **Dependencies**: Updated compatible npm dev/runtime dependencies (`npm update`).
+
+---
+
 ## [1.2.4] - 2026-09-27
 
 ### Added

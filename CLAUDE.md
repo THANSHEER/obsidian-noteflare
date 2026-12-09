@@ -43,7 +43,7 @@ src/core/       types.ts         all interfaces: NoteFlareSettings, SiteProfile,
                 vaultRegistry.ts reads/writes `.noteflare/registry.json` (survives uninstall/reinstall)
 src/api/        githubApi.ts     GitHub REST + Git Data API (requestUrl-based)
                 cloudflareApi.ts Cloudflare Pages API (requestUrl-based)
-                geekstashApi.ts  fetches GitHub release notes for the "What's New" modal; builds deep-links to geekstash.dev feedback/bug/uninstall forms (NoteFlare never talks to api.geekstash.dev or embeds Turnstile itself)
+                geekstashApi.ts  fetches public GitHub release notes for the "What's New" modal
 src/publish/    publisher.ts     the publish pipeline (per active SiteProfile)
                 fileCollector.ts walks the vault, applies scope + exclude globs
                 transformer.ts   normalizes frontmatter (no link rewriting)
@@ -103,7 +103,7 @@ The publish pipeline is shaped around **mdgarden conventions** and a **one maste
 - `data.json` holds live runtime state. **Tokens are stored encrypted** (`githubTokenEnc`/`cloudflareTokenEnc` via Electron `safeStorage`, key in the OS keychain) — never plaintext. Treat it as local machine state: keep it out of any git repo. (Pre-`safeStorage` files held plaintext tokens; `migrateSettings` upgrades & scrubs them on first load.)
 - **Shared constants live in `src/core/constants.ts`.** `ATTACHMENT_EXTS` (the publishable image/PDF whitelist, used by `fileCollector.ts`), `NODE_VERSION` (build Node pin, written to `.node-version` and the Actions workflow), `MDGARDEN_VERSION` (the `mdgarden` dependency spec written into the published `package.json`), and `GITHUB_ACTIONS_WORKFLOW` (the multi-site GitHub Pages deploy workflow) are the single source of truth — don't re-inline them. There are two base64 helpers by input type: `textToBase64` (`publisher.ts`, strings) and `readAsBase64` (`fileCollector.ts`, binary) — that split is intentional.
 - **Undocumented Obsidian internal API.** `main.ts` (`openSettingsTab`) and `settingsTab.ts` reach into `app.setting.open()` / `openTabById()` via `unknown` casts. These aren't part of Obsidian's public API and can break across versions — touch with care.
-- `geekstashApi.ts` only reads public GitHub release data and builds deep-links to `geekstash.dev` — NoteFlare itself never calls `api.geekstash.dev` or embeds Turnstile; those forms live entirely on the Geekstash website.
+- `geekstashApi.ts` only reads public GitHub release data — bug reports and feature requests open directly on GitHub Issues.
 
 ## Obsidian Plugin Review Rules & Best Practices
 

@@ -1114,9 +1114,9 @@ var require_braces = __commonJS({
   }
 });
 
-// node_modules/picomatch/lib/constants.js
+// node_modules/micromatch/node_modules/picomatch/lib/constants.js
 var require_constants2 = __commonJS({
-  "node_modules/picomatch/lib/constants.js"(exports, module2) {
+  "node_modules/micromatch/node_modules/picomatch/lib/constants.js"(exports, module2) {
     "use strict";
     var path = require("path");
     var WIN_SLASH = "\\\\/";
@@ -1315,9 +1315,9 @@ var require_constants2 = __commonJS({
   }
 });
 
-// node_modules/picomatch/lib/utils.js
+// node_modules/micromatch/node_modules/picomatch/lib/utils.js
 var require_utils2 = __commonJS({
-  "node_modules/picomatch/lib/utils.js"(exports) {
+  "node_modules/micromatch/node_modules/picomatch/lib/utils.js"(exports) {
     "use strict";
     var path = require("path");
     var win32 = process.platform === "win32";
@@ -1376,9 +1376,9 @@ var require_utils2 = __commonJS({
   }
 });
 
-// node_modules/picomatch/lib/scan.js
+// node_modules/micromatch/node_modules/picomatch/lib/scan.js
 var require_scan = __commonJS({
-  "node_modules/picomatch/lib/scan.js"(exports, module2) {
+  "node_modules/micromatch/node_modules/picomatch/lib/scan.js"(exports, module2) {
     "use strict";
     var utils = require_utils2();
     var {
@@ -1706,9 +1706,9 @@ var require_scan = __commonJS({
   }
 });
 
-// node_modules/picomatch/lib/parse.js
+// node_modules/micromatch/node_modules/picomatch/lib/parse.js
 var require_parse2 = __commonJS({
-  "node_modules/picomatch/lib/parse.js"(exports, module2) {
+  "node_modules/micromatch/node_modules/picomatch/lib/parse.js"(exports, module2) {
     "use strict";
     var constants = require_constants2();
     var utils = require_utils2();
@@ -2708,9 +2708,9 @@ var require_parse2 = __commonJS({
   }
 });
 
-// node_modules/picomatch/lib/picomatch.js
+// node_modules/micromatch/node_modules/picomatch/lib/picomatch.js
 var require_picomatch = __commonJS({
-  "node_modules/picomatch/lib/picomatch.js"(exports, module2) {
+  "node_modules/micromatch/node_modules/picomatch/lib/picomatch.js"(exports, module2) {
     "use strict";
     var path = require("path");
     var scan = require_scan();
@@ -2849,9 +2849,9 @@ var require_picomatch = __commonJS({
   }
 });
 
-// node_modules/picomatch/index.js
+// node_modules/micromatch/node_modules/picomatch/index.js
 var require_picomatch2 = __commonJS({
-  "node_modules/picomatch/index.js"(exports, module2) {
+  "node_modules/micromatch/node_modules/picomatch/index.js"(exports, module2) {
     "use strict";
     module2.exports = require_picomatch();
   }
@@ -3089,7 +3089,7 @@ __export(main_exports, {
   default: () => NoteFlarePlugin
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian30 = require("obsidian");
+var import_obsidian28 = require("obsidian");
 
 // src/api/githubApi.ts
 var import_obsidian = require("obsidian");
@@ -3853,9 +3853,12 @@ var import_obsidian4 = require("obsidian");
 var import_micromatch = __toESM(require_micromatch());
 
 // src/core/constants.ts
-var KOFI_URL = "https://ko-fi.com/P0R02009G7";
+var BMC_URL = "https://www.buymeacoffee.com/thanshi26";
+var BMC_BUTTON_LABEL = "Buy me a coffee";
+var BMC_BUTTON_IMG_URL = "https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=thanshi26&button_colour=5F7FFF&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00";
 var GITHUB_REPO_URL = "https://github.com/THANSHEER/obsidian-noteflare";
 var GITHUB_ISSUES_URL = "https://github.com/THANSHEER/obsidian-noteflare/issues";
+var GITHUB_NEW_ISSUE_URL = "https://github.com/THANSHEER/obsidian-noteflare/issues/new";
 var ATTACHMENT_EXTS = /* @__PURE__ */ new Set([
   "png",
   "jpg",
@@ -4344,7 +4347,7 @@ var Publisher = class {
 init_settings();
 
 // src/ui/settings/settingsTab.ts
-var import_obsidian27 = require("obsidian");
+var import_obsidian25 = require("obsidian");
 
 // src/ui/settings/wizard/stepGitHub.ts
 var import_obsidian7 = require("obsidian");
@@ -5900,216 +5903,35 @@ function renderSitesSection(tab, el) {
 }
 
 // src/ui/settings/manage/feedbackSection.ts
-var import_obsidian26 = require("obsidian");
-
-// src/ui/feedback/supportCard.ts
 var import_obsidian24 = require("obsidian");
 
-// src/api/geekstashApi.ts
+// src/ui/feedback/supportCard.ts
 var import_obsidian22 = require("obsidian");
-var GEEKSTASH_ORIGIN = "https://geekstash.dev";
-var NOTEFLARE_SLUG = "noteflare";
-var NOTEFLARE_GITHUB_REPO = "THANSHEER/obsidian-noteflare";
-function asString(val, fallback = "") {
-  return typeof val === "string" ? val : fallback;
-}
-function parseGitHubRelease(data) {
-  const rawAssets = Array.isArray(data.assets) ? data.assets : [];
-  const assets = rawAssets.map((item) => {
-    const a = item && typeof item === "object" ? item : {};
-    return {
-      name: asString(a.name),
-      browser_download_url: asString(a.browser_download_url),
-      size: typeof a.size === "number" ? a.size : 0,
-      download_count: typeof a.download_count === "number" ? a.download_count : 0
-    };
-  });
-  return {
-    tag_name: asString(data.tag_name),
-    name: asString(data.name, asString(data.tag_name)),
-    published_at: asString(data.published_at),
-    html_url: asString(data.html_url, `https://github.com/${NOTEFLARE_GITHUB_REPO}/releases`),
-    body: asString(data.body).trim(),
-    prerelease: Boolean(data.prerelease),
-    draft: Boolean(data.draft),
-    assets
-  };
-}
-function releaseToNotes(release) {
-  return {
-    tagName: release.tag_name,
-    name: release.name || release.tag_name,
-    body: release.body,
-    htmlUrl: release.html_url,
-    publishedAt: release.published_at,
-    prerelease: release.prerelease,
-    assets: release.assets,
-    rawRelease: release
-  };
-}
-function feedbackFormUrl(topic) {
-  const url = `${GEEKSTASH_ORIGIN}/${NOTEFLARE_SLUG}/feedback`;
-  return topic && topic !== "general" ? `${url}?topic=${encodeURIComponent(topic)}` : url;
-}
-function featureRequestFormUrl() {
-  return `${GEEKSTASH_ORIGIN}/${NOTEFLARE_SLUG}/feature-request`;
-}
-function matchesReleaseTag(version, tag) {
-  if (!tag) return false;
-  const normalizedVersion = version.startsWith("v") ? version.slice(1) : version;
-  const normalizedTag = tag.startsWith("v") ? tag.slice(1) : tag;
-  return normalizedTag === normalizedVersion;
-}
-var GeekstashApi = class {
-  /** Public GitHub release notes for the given plugin version (no auth). */
-  static async fetchReleaseNotes(version) {
-    const tags = version.startsWith("v") ? [version, version.slice(1)] : [`v${version}`, version];
-    for (const tag of tags) {
-      const resp = await (0, import_obsidian22.requestUrl)({
-        url: `https://api.github.com/repos/${NOTEFLARE_GITHUB_REPO}/releases/tags/${encodeURIComponent(tag)}`,
-        method: "GET",
-        headers: {
-          Accept: "application/vnd.github+json",
-          "X-GitHub-Api-Version": "2022-11-28"
-        },
-        throw: false
-      });
-      if (resp.status === 200 && resp.json) {
-        const release = parseGitHubRelease(resp.json);
-        return releaseToNotes(release);
-      }
-    }
-    const latest = await (0, import_obsidian22.requestUrl)({
-      url: `https://api.github.com/repos/${NOTEFLARE_GITHUB_REPO}/releases/latest`,
-      method: "GET",
-      headers: {
-        Accept: "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28"
-      },
-      throw: false
-    });
-    if (latest.status !== 200 || !latest.json) return null;
-    const latestRelease = parseGitHubRelease(latest.json);
-    if (!matchesReleaseTag(version, latestRelease.tag_name)) {
-      return {
-        tagName: version,
-        name: `NoteFlare ${version}`,
-        body: "",
-        htmlUrl: `https://github.com/${NOTEFLARE_GITHUB_REPO}/releases`,
-        assets: []
-      };
-    }
-    return releaseToNotes(latestRelease);
-  }
-  /**
-   * Fetch historical releases from the public GitHub Releases API.
-   * Enables users to browse and download older versions with verified SHA checksums.
-   */
-  static async fetchAllReleases(limit = 30) {
-    try {
-      const resp = await (0, import_obsidian22.requestUrl)({
-        url: `https://api.github.com/repos/${NOTEFLARE_GITHUB_REPO}/releases?per_page=${Math.min(limit, 100)}`,
-        method: "GET",
-        headers: {
-          Accept: "application/vnd.github+json",
-          "X-GitHub-Api-Version": "2022-11-28"
-        },
-        throw: false
-      });
-      if ((resp == null ? void 0 : resp.status) === 200 && Array.isArray(resp.json)) {
-        return resp.json.map((item) => parseGitHubRelease(item)).filter((r) => !r.draft);
-      }
-    } catch (e) {
-      console.warn("NoteFlare: failed to fetch all releases from GitHub:", e);
-    }
-    return [];
-  }
-  /**
-   * Fetch SHA-256 checksum string from a release asset's download URL.
-   * Strips trailing filenames and whitespaces, returning the clean 64-char hex string.
-   */
-  static async fetchSha256Checksum(url) {
-    if (!url) return null;
-    try {
-      const resp = await (0, import_obsidian22.requestUrl)({
-        url,
-        method: "GET",
-        throw: false
-      });
-      if ((resp == null ? void 0 : resp.status) !== 200) return null;
-      const text = resp.text || "";
-      const match = text.trim().match(/^[a-fA-F0-9]{64}/);
-      return match ? match[0].toLowerCase() : null;
-    } catch (e) {
-      return null;
-    }
-  }
-  /**
-   * Find the release archive (.zip) asset for this release.
-   */
-  static findZipAsset(assets) {
-    var _a, _b;
-    if (!assets || assets.length === 0) return null;
-    return (_b = (_a = assets.find((a) => a.name.startsWith("obsidian-") && a.name.endsWith(".zip") && !a.name.endsWith(".sha256"))) != null ? _a : assets.find((a) => a.name.endsWith(".zip") && !a.name.endsWith(".zip.sha256") && !a.name.endsWith(".sha256"))) != null ? _b : null;
-  }
-  /**
-   * Find the checksum (.sha256) asset for this release.
-   */
-  static findSha256Asset(assets, zipName) {
-    var _a, _b;
-    if (!assets || assets.length === 0) return null;
-    if (zipName) {
-      const matched = assets.find((a) => a.name === `${zipName}.sha256`);
-      if (matched) return matched;
-    }
-    return (_b = (_a = assets.find((a) => a.name.startsWith("obsidian-") && (a.name.endsWith(".zip.sha256") || a.name.endsWith(".sha256")))) != null ? _a : assets.find((a) => a.name.endsWith(".sha256") || a.name.endsWith(".zip.sha256"))) != null ? _b : null;
-  }
-};
 
-// src/ui/feedback/feedbackModal.ts
-var import_obsidian23 = require("obsidian");
-var TOPICS = {
-  general: "General",
-  publishing: "Publishing",
-  backup: "Backup",
-  ui: "Interface",
-  other: "Other"
-};
-var FeedbackModal = class extends import_obsidian23.Modal {
-  constructor(app, defaultTopic = "general") {
-    super(app);
-    this.topic = defaultTopic in TOPICS ? defaultTopic : "general";
-  }
-  onOpen() {
-    this.titleEl.setText("Send feedback");
-    const { contentEl } = this;
-    contentEl.empty();
-    contentEl.addClass("nf-feedback-modal");
-    contentEl.createEl("p", {
-      cls: "setting-item-description",
-      text: "Feedback opens in your browser on the Geekstash site \u2014 it only takes a minute."
-    });
-    new import_obsidian23.Setting(contentEl).setName("Topic").addDropdown((d) => {
-      for (const [id, label] of Object.entries(TOPICS)) {
-        d.addOption(id, label);
-      }
-      d.setValue(this.topic);
-      d.onChange((v) => {
-        this.topic = v;
-      });
-    });
-    new import_obsidian23.Setting(contentEl).addButton((b) => b.setButtonText("Cancel").onClick(() => this.close())).addButton((b) => {
-      b.setButtonText("Open feedback form").setCta();
-      b.onClick(() => {
-        window.open(feedbackFormUrl(this.topic), "_blank");
-        this.close();
-      });
-    });
-  }
-  onClose() {
-    this.contentEl.empty();
-  }
-};
+// src/ui/feedback/bmcWidget.ts
+function renderBuyMeACoffeeButton(container) {
+  const link = container.createEl("a", {
+    cls: "nf-bmc-img-btn",
+    href: BMC_URL,
+    attr: {
+      target: "_blank",
+      rel: "noopener noreferrer",
+      "aria-label": BMC_BUTTON_LABEL
+    }
+  });
+  link.createEl("img", {
+    attr: {
+      src: BMC_BUTTON_IMG_URL,
+      alt: BMC_BUTTON_LABEL,
+      height: "36"
+    }
+  });
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.open(BMC_URL, "_blank");
+  });
+  return link;
+}
 
 // src/ui/communityPluginOpener.ts
 var MERMAID_FLOW_PLUGIN_ID = "mermaid-flow";
@@ -6161,31 +5983,14 @@ function openCommunityPlugin(app, pluginId) {
 function renderSupportCard(container, app, options) {
   const card = container.createDiv({ cls: "nf-support-card" });
   const pillsRow = card.createDiv({ cls: "nf-support-pills" });
-  const kofiLink = pillsRow.createEl("a", {
-    cls: "nf-support-pill-kofi-img",
-    href: KOFI_URL,
-    attr: { target: "_blank", rel: "noopener noreferrer", "aria-label": "Support the project on Ko-fi" }
-  });
-  kofiLink.createEl("img", {
-    attr: {
-      src: "https://storage.ko-fi.com/cdn/kofi3.png?v=6",
-      alt: "Buy Me a Coffee at ko-fi.com",
-      height: "36",
-      style: "border:0px;height:36px;",
-      border: "0"
-    }
-  });
-  kofiLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    window.open(KOFI_URL, "_blank");
-  });
+  renderBuyMeACoffeeButton(pillsRow);
   const starBtn = pillsRow.createEl("a", {
     cls: "nf-support-pill nf-support-pill-star",
     href: GITHUB_REPO_URL,
     attr: { target: "_blank", rel: "noopener noreferrer", "aria-label": "Star on GitHub" }
   });
   const starIcon = starBtn.createSpan({ cls: "nf-pill-icon nf-star-icon" });
-  (0, import_obsidian24.setIcon)(starIcon, "star");
+  (0, import_obsidian22.setIcon)(starIcon, "star");
   starBtn.createSpan({ text: "Star on GitHub" });
   starBtn.addEventListener("click", (e) => {
     e.preventDefault();
@@ -6203,7 +6008,7 @@ function renderSupportCard(container, app, options) {
     attr: { role: "button", "aria-label": "Open in community plugins" }
   });
   const mermaidIcon = mermaidPill.createSpan({ cls: "nf-pill-icon" });
-  (0, import_obsidian24.setIcon)(mermaidIcon, "workflow");
+  (0, import_obsidian22.setIcon)(mermaidIcon, "workflow");
   mermaidPill.createSpan({ text: "Mermaid Flow" });
   mermaidPill.addEventListener("click", (e) => {
     e.preventDefault();
@@ -6215,7 +6020,7 @@ function renderSupportCard(container, app, options) {
     attr: { role: "button", "aria-label": "Open in community plugins" }
   });
   const omniIcon = omniPill.createSpan({ cls: "nf-pill-icon" });
-  (0, import_obsidian24.setIcon)(omniIcon, "bot");
+  (0, import_obsidian22.setIcon)(omniIcon, "bot");
   omniPill.createSpan({ text: "OmniChat" });
   omniPill.addEventListener("click", (e) => {
     e.preventDefault();
@@ -6223,26 +6028,15 @@ function renderSupportCard(container, app, options) {
   });
   card.createDiv({ cls: "nf-support-divider" });
   const linksRow = card.createDiv({ cls: "nf-support-links" });
-  const feedbackLink = linksRow.createEl("a", {
+  const reportBugLink = linksRow.createEl("a", {
     cls: "nf-support-link",
-    text: "Give feedback",
-    href: "#",
-    attr: { role: "button" }
-  });
-  feedbackLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    new FeedbackModal(app, "general").open();
-  });
-  linksRow.createSpan({ cls: "nf-dot-sep", text: "\xB7" });
-  const featureLink = linksRow.createEl("a", {
-    cls: "nf-support-link",
-    text: "Request a feature",
-    href: featureRequestFormUrl(),
+    text: "Report a bug",
+    href: GITHUB_NEW_ISSUE_URL,
     attr: { target: "_blank", rel: "noopener noreferrer" }
   });
-  featureLink.addEventListener("click", (e) => {
+  reportBugLink.addEventListener("click", (e) => {
     e.preventDefault();
-    window.open(featureRequestFormUrl(), "_blank");
+    window.open(GITHUB_NEW_ISSUE_URL, "_blank");
   });
   linksRow.createSpan({ cls: "nf-dot-sep", text: "\xB7" });
   const issuesLink = linksRow.createEl("a", {
@@ -6273,10 +6067,15 @@ function renderSupportCard(container, app, options) {
 }
 
 // src/ui/feedback/whatsNewModal.ts
-var import_obsidian25 = require("obsidian");
+var import_obsidian23 = require("obsidian");
 
 // src/core/changelogData.ts
 var CHANGELOG_REGISTRY = {
+  "1.2.5": `### \u2728 Changed
+- **GitHub Issues & Feedback**: Removed \`geekstash.dev\` form links and replaced bug reporting with direct GitHub Issues creation.
+- **Buy Me a Coffee Support**: Replaced Ko-fi and removed GitHub Sponsors across Settings, What's New, and plugin metadata.
+- **Improved What's New Modal**: Redesigned the post-update changelog layout with release notes first and a dedicated Buy Me a Coffee + GitHub Star support card below.
+- **GitHub Pages Site**: Replaced the \`site/\` landing page with the \`brief2motion\` template for NoteFlare and updated changelog, privacy, and sitemap pages.`,
   "1.2.4": `### \u2728 Added
 - **Authentic Release Archives & SHA-256 Checksums**: Every release now packages official convenience archives (\`obsidian-noteflare-<version>.zip\` and \`noteflare-<version>.zip\`) along with cryptographic SHA-256 checksum files (\`.sha256\`), providing end-to-end tamper protection and integrity verification.
 - **In-Plugin Release Browser & Downloads**: Added an interactive version switcher to the What's New dialog, allowing users to browse past versions, download any release \`.zip\` directly, and view/copy verified SHA-256 checksums with 1-click.
@@ -6333,16 +6132,16 @@ function getChangelogForVersion(version) {
 function normalizeVersion(v) {
   return v.replace(/^v/, "").trim();
 }
-var WhatsNewModal = class extends import_obsidian25.Modal {
+var WhatsNewModal = class extends import_obsidian23.Modal {
   constructor(app, version, release, plugin) {
     super(app);
     this.release = release;
     this.plugin = plugin;
-    this.component = new import_obsidian25.Component();
+    this.component = new import_obsidian23.Component();
     this.cleanVersion = normalizeVersion(version);
   }
   onOpen() {
-    var _a, _b;
+    var _a, _b, _c, _d;
     this.component.load();
     const { contentEl } = this;
     contentEl.empty();
@@ -6351,34 +6150,59 @@ var WhatsNewModal = class extends import_obsidian25.Modal {
     const heroEl = contentEl.createDiv({ cls: "nf-whatsnew-hero" });
     const logoEl = heroEl.createDiv({ cls: "nf-hero-logo" });
     const globeIcon = logoEl.createSpan({ cls: "nf-hero-globe" });
-    (0, import_obsidian25.setIcon)(globeIcon, "globe");
+    (0, import_obsidian23.setIcon)(globeIcon, "globe");
     heroEl.createEl("h2", { cls: "nf-hero-title", text: "What\u2019s new in NoteFlare" });
-    heroEl.createSpan({ cls: "nf-hero-version-badge", text: `v${this.cleanVersion}` });
-    const kofiBtn = heroEl.createEl("a", {
-      cls: "nf-official-kofi-btn",
-      href: KOFI_URL,
-      attr: {
-        target: "_blank",
-        rel: "noopener noreferrer",
-        "aria-label": "Support me on Ko-fi"
+    const metaRow = heroEl.createDiv({ cls: "nf-hero-meta-row" });
+    metaRow.createSpan({ cls: "nf-hero-version-badge", text: `v${this.cleanVersion}` });
+    if ((_a = this.release) == null ? void 0 : _a.publishedAt) {
+      const dateStr = this.release.publishedAt.slice(0, 10);
+      if (dateStr) {
+        metaRow.createSpan({ cls: "nf-hero-date", text: dateStr });
       }
+    }
+    const releaseUrl = ((_b = this.release) == null ? void 0 : _b.htmlUrl) || `${GITHUB_REPO_URL}/releases/tag/v${this.cleanVersion}`;
+    const releaseLink = metaRow.createEl("a", {
+      cls: "nf-hero-release-link",
+      text: "Release notes \u2197",
+      href: releaseUrl,
+      attr: { target: "_blank", rel: "noopener noreferrer" }
     });
-    kofiBtn.createEl("img", {
-      attr: {
-        src: "https://storage.ko-fi.com/cdn/kofi3.png?v=6",
-        alt: "Buy Me a Coffee at ko-fi.com",
-        height: "36",
-        style: "border:0px;height:36px;",
-        border: "0"
-      }
-    });
-    kofiBtn.addEventListener("click", (e) => {
+    releaseLink.addEventListener("click", (e) => {
       e.preventDefault();
-      window.open(KOFI_URL, "_blank");
+      window.open(releaseUrl, "_blank");
     });
-    const bodyText = ((_b = (_a = this.release) == null ? void 0 : _a.body) == null ? void 0 : _b.trim()) || getChangelogForVersion(this.cleanVersion);
+    const bodyText = ((_d = (_c = this.release) == null ? void 0 : _c.body) == null ? void 0 : _d.trim()) || getChangelogForVersion(this.cleanVersion);
     const notesEl = contentEl.createDiv({ cls: "nf-whatsnew-body markdown-rendered" });
-    void import_obsidian25.MarkdownRenderer.render(this.app, bodyText, notesEl, "", this.component);
+    void import_obsidian23.MarkdownRenderer.render(this.app, bodyText, notesEl, "", this.component);
+    const supportCard = contentEl.createDiv({ cls: "nf-whatsnew-support-card" });
+    supportCard.createEl("p", {
+      cls: "nf-whatsnew-support-prompt",
+      text: "Enjoying NoteFlare? Support ongoing development:"
+    });
+    const supportActions = supportCard.createDiv({ cls: "nf-whatsnew-support-actions" });
+    renderBuyMeACoffeeButton(supportActions);
+    const starBtn = supportActions.createEl("a", {
+      cls: "nf-support-pill nf-support-pill-star",
+      href: GITHUB_REPO_URL,
+      attr: { target: "_blank", rel: "noopener noreferrer", "aria-label": "Star on GitHub" }
+    });
+    const starIcon = starBtn.createSpan({ cls: "nf-pill-icon nf-star-icon" });
+    (0, import_obsidian23.setIcon)(starIcon, "star");
+    starBtn.createSpan({ text: "Star on GitHub" });
+    starBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.open(GITHUB_REPO_URL, "_blank");
+    });
+    const issueLink = supportCard.createEl("a", {
+      cls: "nf-whatsnew-issue-link",
+      text: "Found a bug? Report an issue on GitHub \u2197",
+      href: GITHUB_NEW_ISSUE_URL,
+      attr: { target: "_blank", rel: "noopener noreferrer" }
+    });
+    issueLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.open(GITHUB_NEW_ISSUE_URL, "_blank");
+    });
     const moreRow = contentEl.createDiv({ cls: "nf-whatsnew-more-row" });
     moreRow.createSpan({
       cls: "nf-whatsnew-more-label",
@@ -6391,7 +6215,7 @@ var WhatsNewModal = class extends import_obsidian25.Modal {
       attr: { role: "button", "aria-label": "Open in community plugins" }
     });
     const mermaidIcon = mermaidPill.createSpan({ cls: "nf-pill-icon" });
-    (0, import_obsidian25.setIcon)(mermaidIcon, "workflow");
+    (0, import_obsidian23.setIcon)(mermaidIcon, "workflow");
     mermaidPill.createSpan({ text: "Mermaid Flow" });
     mermaidPill.addEventListener("click", (e) => {
       e.preventDefault();
@@ -6403,7 +6227,7 @@ var WhatsNewModal = class extends import_obsidian25.Modal {
       attr: { role: "button", "aria-label": "Open in community plugins" }
     });
     const omniIcon = omniPill.createSpan({ cls: "nf-pill-icon" });
-    (0, import_obsidian25.setIcon)(omniIcon, "bot");
+    (0, import_obsidian23.setIcon)(omniIcon, "bot");
     omniPill.createSpan({ text: "OmniChat" });
     omniPill.addEventListener("click", (e) => {
       e.preventDefault();
@@ -6411,7 +6235,7 @@ var WhatsNewModal = class extends import_obsidian25.Modal {
     });
     if (this.plugin) {
       const prefRow = contentEl.createDiv({ cls: "nf-whatsnew-pref-row" });
-      new import_obsidian25.Setting(prefRow).setName("Show release notes after updates").setDesc("Automatically open this dialog when NoteFlare is updated.").addToggle((toggle) => {
+      new import_obsidian23.Setting(prefRow).setName("Show release notes after updates").setDesc("Automatically open this dialog when NoteFlare is updated.").addToggle((toggle) => {
         var _a2;
         toggle.setValue(((_a2 = this.plugin) == null ? void 0 : _a2.settings.showWhatsNewOnUpdate) !== false);
         toggle.onChange(async (val) => {
@@ -6431,17 +6255,17 @@ var WhatsNewModal = class extends import_obsidian25.Modal {
 
 // src/ui/settings/manage/feedbackSection.ts
 function renderFeedbackSection(tab, el) {
-  const heading = new import_obsidian26.Setting(el);
+  const heading = new import_obsidian24.Setting(el);
   heading.setName("Feedback & support");
   heading.setHeading();
-  new import_obsidian26.Setting(el).setName("Show release notes after updates").setDesc("Display release notes and what\u2019s new modal automatically when NoteFlare is updated.").addToggle((toggle) => {
+  new import_obsidian24.Setting(el).setName("Show release notes after updates").setDesc("Display release notes and what\u2019s new modal automatically when NoteFlare is updated.").addToggle((toggle) => {
     toggle.setValue(tab.plugin.settings.showWhatsNewOnUpdate !== false);
     toggle.onChange(async (val) => {
       tab.plugin.settings.showWhatsNewOnUpdate = val;
       await tab.plugin.saveSettings();
     });
   });
-  new import_obsidian26.Setting(el).setName("Release notes").setDesc("View changelog and what\u2019s new in NoteFlare.").addButton((btn) => {
+  new import_obsidian24.Setting(el).setName("Release notes").setDesc("View changelog and what\u2019s new in NoteFlare.").addButton((btn) => {
     btn.setButtonText("View release notes");
     btn.onClick(() => {
       new WhatsNewModal(tab.app, tab.plugin.manifest.version, null, tab.plugin).open();
@@ -6456,7 +6280,7 @@ function renderFeedbackSection(tab, el) {
 }
 
 // src/ui/settings/settingsTab.ts
-var NoteFlareSettingsTab = class extends import_obsidian27.PluginSettingTab {
+var NoteFlareSettingsTab = class extends import_obsidian25.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.isCloudflareConnectFlowOpen = false;
@@ -6540,10 +6364,10 @@ var NoteFlareSettingsTab = class extends import_obsidian27.PluginSettingTab {
   }
   renderResetFooter(el) {
     const divider = el.createDiv("nf-reset-footer");
-    const dangerHeading = new import_obsidian27.Setting(divider);
+    const dangerHeading = new import_obsidian25.Setting(divider);
     dangerHeading.setName("Danger zone");
     dangerHeading.setHeading();
-    const resetSetting = new import_obsidian27.Setting(divider);
+    const resetSetting = new import_obsidian25.Setting(divider);
     resetSetting.setName("Hard reset NoteFlare");
     resetSetting.setDesc(
       "Clears all NoteFlare data \u2014 tokens, every site, and all configuration. Your GitHub repos and Cloudflare projects are NOT deleted and can be reconnected any time."
@@ -6601,7 +6425,7 @@ var StatusBar = class {
 };
 
 // src/ui/noteflareView.ts
-var import_obsidian28 = require("obsidian");
+var import_obsidian26 = require("obsidian");
 var VIEW_TYPE_NOTEFLARE = "noteflare-panel";
 var CLOUDFLARE_APP_URL2 = "https://github.com/apps/cloudflare-workers-and-pages/installations/new";
 function relativeTime(iso) {
@@ -6616,7 +6440,7 @@ function relativeTime(iso) {
   const days = Math.floor(hrs / 24);
   return `${days}d ago`;
 }
-var NoteFlareView = class extends import_obsidian28.ItemView {
+var NoteFlareView = class extends import_obsidian26.ItemView {
   constructor(leaf, plugin) {
     super(leaf);
     this.plugin = plugin;
@@ -6722,7 +6546,7 @@ var NoteFlareView = class extends import_obsidian28.ItemView {
       header.createSpan({ cls: "nf-site-header-name", text: site.name || site.githubRepo || "My Site" });
       header.appendChild(this.makeBadgeEl(isPublishing, hasFailed, isLive));
     } else {
-      const switcherSetting = new import_obsidian28.Setting(root).setName("Site").addDropdown((d) => {
+      const switcherSetting = new import_obsidian26.Setting(root).setName("Site").addDropdown((d) => {
         for (const sp of s.sites) {
           d.addOption(sp.id, sp.name || sp.githubRepo);
         }
@@ -6796,7 +6620,7 @@ var NoteFlareView = class extends import_obsidian28.ItemView {
     void badgeEl;
     const refreshBtn = cardHeader.createEl("button");
     refreshBtn.setAttr("aria-label", "Refresh status");
-    (0, import_obsidian28.setIcon)(refreshBtn, (live == null ? void 0 : live.loading) ? "loader" : "refresh-cw");
+    (0, import_obsidian26.setIcon)(refreshBtn, (live == null ? void 0 : live.loading) ? "loader" : "refresh-cw");
     refreshBtn.setCssStyles({ display: "flex", alignItems: "center", padding: "4px 6px", background: "transparent", border: "none", cursor: "pointer", color: "var(--text-muted)", borderRadius: "var(--radius-s)" });
     if (live == null ? void 0 : live.loading) {
       refreshBtn.setAttr("disabled", "true");
@@ -6874,15 +6698,15 @@ var NoteFlareView = class extends import_obsidian28.ItemView {
       const backupRow = card.createDiv({ cls: "nf-status-backup-row" });
       const iconSpan = backupRow.createSpan();
       if (this.plugin.settings.backup.lastBackupError) {
-        (0, import_obsidian28.setIcon)(iconSpan, "alert-triangle");
+        (0, import_obsidian26.setIcon)(iconSpan, "alert-triangle");
         iconSpan.setCssStyles({ color: "var(--color-orange)", display: "flex", alignItems: "center", width: "14px", height: "14px" });
         backupRow.createSpan({ text: `Backup: ${this.plugin.settings.backup.lastBackupError}` });
       } else if (this.plugin.settings.backup.lastBackupAt) {
-        (0, import_obsidian28.setIcon)(iconSpan, "check");
+        (0, import_obsidian26.setIcon)(iconSpan, "check");
         iconSpan.setCssStyles({ color: "var(--color-green)", display: "flex", alignItems: "center", width: "14px", height: "14px" });
         backupRow.createSpan({ text: `Backup: ${relativeTime(this.plugin.settings.backup.lastBackupAt)}` });
       } else {
-        (0, import_obsidian28.setIcon)(iconSpan, "clock");
+        (0, import_obsidian26.setIcon)(iconSpan, "clock");
         iconSpan.setCssStyles({ color: "var(--text-faint)", display: "flex", alignItems: "center", width: "14px", height: "14px" });
         backupRow.createSpan({ text: "Backup: not run yet" });
       }
@@ -6931,10 +6755,10 @@ var NoteFlareView = class extends import_obsidian28.ItemView {
           const iconSpan = chip.createSpan({ cls: "nf-path-chip-icon" });
           const abstractFile = this.app.vault.getAbstractFileByPath(paths[i]);
           const isFolder = abstractFile && "children" in abstractFile;
-          (0, import_obsidian28.setIcon)(iconSpan, isFolder ? "folder" : "file-text");
+          (0, import_obsidian26.setIcon)(iconSpan, isFolder ? "folder" : "file-text");
           chip.createSpan({ text: paths[i] });
           const removeBtn = chip.createSpan({ cls: "nf-path-chip-remove clickable-icon" });
-          (0, import_obsidian28.setIcon)(removeBtn, "x");
+          (0, import_obsidian26.setIcon)(removeBtn, "x");
           removeBtn.setAttribute("aria-label", `Remove ${paths[i]}`);
           removeBtn.addEventListener("click", () => {
             void (async () => {
@@ -7005,7 +6829,7 @@ var NoteFlareView = class extends import_obsidian28.ItemView {
     });
     if (hasFailed) {
       const recoveryDiv = root.createDiv({ cls: "nf-error-recovery" });
-      const recoverySetting = new import_obsidian28.Setting(recoveryDiv);
+      const recoverySetting = new import_obsidian26.Setting(recoveryDiv);
       recoverySetting.settingEl.setCssStyles({ border: "none", padding: "0" });
       recoverySetting.setName("Clear error state");
       recoverySetting.setDesc("Reset all failed flags to start a fresh publish attempt.");
@@ -7255,11 +7079,160 @@ var BackupScheduler = class {
   }
 };
 
-// src/ui/feedback/uninstallModal.ts
-var import_obsidian29 = require("obsidian");
+// src/api/geekstashApi.ts
+var import_obsidian27 = require("obsidian");
+var NOTEFLARE_GITHUB_REPO = "THANSHEER/obsidian-noteflare";
+function asString(val, fallback = "") {
+  return typeof val === "string" ? val : fallback;
+}
+function parseGitHubRelease(data) {
+  const rawAssets = Array.isArray(data.assets) ? data.assets : [];
+  const assets = rawAssets.map((item) => {
+    const a = item && typeof item === "object" ? item : {};
+    return {
+      name: asString(a.name),
+      browser_download_url: asString(a.browser_download_url),
+      size: typeof a.size === "number" ? a.size : 0,
+      download_count: typeof a.download_count === "number" ? a.download_count : 0
+    };
+  });
+  return {
+    tag_name: asString(data.tag_name),
+    name: asString(data.name, asString(data.tag_name)),
+    published_at: asString(data.published_at),
+    html_url: asString(data.html_url, `https://github.com/${NOTEFLARE_GITHUB_REPO}/releases`),
+    body: asString(data.body).trim(),
+    prerelease: Boolean(data.prerelease),
+    draft: Boolean(data.draft),
+    assets
+  };
+}
+function releaseToNotes(release) {
+  return {
+    tagName: release.tag_name,
+    name: release.name || release.tag_name,
+    body: release.body,
+    htmlUrl: release.html_url,
+    publishedAt: release.published_at,
+    prerelease: release.prerelease,
+    assets: release.assets,
+    rawRelease: release
+  };
+}
+function matchesReleaseTag(version, tag) {
+  if (!tag) return false;
+  const normalizedVersion = version.startsWith("v") ? version.slice(1) : version;
+  const normalizedTag = tag.startsWith("v") ? tag.slice(1) : tag;
+  return normalizedTag === normalizedVersion;
+}
+var GeekstashApi = class {
+  /** Public GitHub release notes for the given plugin version (no auth). */
+  static async fetchReleaseNotes(version) {
+    const tags = version.startsWith("v") ? [version, version.slice(1)] : [`v${version}`, version];
+    for (const tag of tags) {
+      const resp = await (0, import_obsidian27.requestUrl)({
+        url: `https://api.github.com/repos/${NOTEFLARE_GITHUB_REPO}/releases/tags/${encodeURIComponent(tag)}`,
+        method: "GET",
+        headers: {
+          Accept: "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28"
+        },
+        throw: false
+      });
+      if (resp.status === 200 && resp.json) {
+        const release = parseGitHubRelease(resp.json);
+        return releaseToNotes(release);
+      }
+    }
+    const latest = await (0, import_obsidian27.requestUrl)({
+      url: `https://api.github.com/repos/${NOTEFLARE_GITHUB_REPO}/releases/latest`,
+      method: "GET",
+      headers: {
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      },
+      throw: false
+    });
+    if (latest.status !== 200 || !latest.json) return null;
+    const latestRelease = parseGitHubRelease(latest.json);
+    if (!matchesReleaseTag(version, latestRelease.tag_name)) {
+      return {
+        tagName: version,
+        name: `NoteFlare ${version}`,
+        body: "",
+        htmlUrl: `https://github.com/${NOTEFLARE_GITHUB_REPO}/releases`,
+        assets: []
+      };
+    }
+    return releaseToNotes(latestRelease);
+  }
+  /**
+   * Fetch historical releases from the public GitHub Releases API.
+   * Enables users to browse and download older versions with verified SHA checksums.
+   */
+  static async fetchAllReleases(limit = 30) {
+    try {
+      const resp = await (0, import_obsidian27.requestUrl)({
+        url: `https://api.github.com/repos/${NOTEFLARE_GITHUB_REPO}/releases?per_page=${Math.min(limit, 100)}`,
+        method: "GET",
+        headers: {
+          Accept: "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28"
+        },
+        throw: false
+      });
+      if ((resp == null ? void 0 : resp.status) === 200 && Array.isArray(resp.json)) {
+        return resp.json.map((item) => parseGitHubRelease(item)).filter((r) => !r.draft);
+      }
+    } catch (e) {
+      console.warn("NoteFlare: failed to fetch all releases from GitHub:", e);
+    }
+    return [];
+  }
+  /**
+   * Fetch SHA-256 checksum string from a release asset's download URL.
+   * Strips trailing filenames and whitespaces, returning the clean 64-char hex string.
+   */
+  static async fetchSha256Checksum(url) {
+    if (!url) return null;
+    try {
+      const resp = await (0, import_obsidian27.requestUrl)({
+        url,
+        method: "GET",
+        throw: false
+      });
+      if ((resp == null ? void 0 : resp.status) !== 200) return null;
+      const text = resp.text || "";
+      const match = text.trim().match(/^[a-fA-F0-9]{64}/);
+      return match ? match[0].toLowerCase() : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  /**
+   * Find the release archive (.zip) asset for this release.
+   */
+  static findZipAsset(assets) {
+    var _a, _b;
+    if (!assets || assets.length === 0) return null;
+    return (_b = (_a = assets.find((a) => a.name.startsWith("obsidian-") && a.name.endsWith(".zip") && !a.name.endsWith(".sha256"))) != null ? _a : assets.find((a) => a.name.endsWith(".zip") && !a.name.endsWith(".zip.sha256") && !a.name.endsWith(".sha256"))) != null ? _b : null;
+  }
+  /**
+   * Find the checksum (.sha256) asset for this release.
+   */
+  static findSha256Asset(assets, zipName) {
+    var _a, _b;
+    if (!assets || assets.length === 0) return null;
+    if (zipName) {
+      const matched = assets.find((a) => a.name === `${zipName}.sha256`);
+      if (matched) return matched;
+    }
+    return (_b = (_a = assets.find((a) => a.name.startsWith("obsidian-") && (a.name.endsWith(".zip.sha256") || a.name.endsWith(".sha256")))) != null ? _a : assets.find((a) => a.name.endsWith(".sha256") || a.name.endsWith(".zip.sha256"))) != null ? _b : null;
+  }
+};
 
 // main.ts
-var NoteFlarePlugin = class extends import_obsidian30.Plugin {
+var NoteFlarePlugin = class extends import_obsidian28.Plugin {
   constructor() {
     super(...arguments);
     this.ribbonEl = null;
@@ -7275,14 +7248,14 @@ var NoteFlarePlugin = class extends import_obsidian30.Plugin {
     if (this.settings.githubToken && this.settings.githubOwner && this.settings.sites.length === 0) {
       const registry = await VaultRegistry.load(this.app);
       if (registry.entries.length > 0) {
-        new import_obsidian30.Notice(
+        new import_obsidian28.Notice(
           `NoteFlare found ${registry.entries.length} previously configured site${registry.entries.length === 1 ? "" : "s"} in your vault. Open NoteFlare settings to restore them.`,
           1e4
         );
       }
     }
     if (!this.getSecretStorage() && !isSecureStorageAvailable()) {
-      new import_obsidian30.Notice(
+      new import_obsidian28.Notice(
         "NoteFlare: secure token storage is unavailable on this system. Your tokens will not be saved between sessions \u2014 you may need to re-enter them.",
         1e4
       );
@@ -7404,13 +7377,13 @@ var NoteFlarePlugin = class extends import_obsidian30.Plugin {
   async doBackup(background = false) {
     var _a;
     if (this.backupInProgress) {
-      if (!background) new import_obsidian30.Notice("A backup is already running.");
+      if (!background) new import_obsidian28.Notice("A backup is already running.");
       return;
     }
     if (!this.settings.setupComplete || !this.settings.enableBackup) {
       if (!background) {
         this.openSettingsTab();
-        new import_obsidian30.Notice("Enable private backup in NoteFlare settings first.");
+        new import_obsidian28.Notice("Enable private backup in NoteFlare settings first.");
       }
       return;
     }
@@ -7430,10 +7403,10 @@ var NoteFlarePlugin = class extends import_obsidian30.Plugin {
       await this.saveSettings();
       if (!background) {
         const message = result.updated > 0 ? `Backup complete \xB7 ${result.updated} file${result.updated === 1 ? "" : "s"} updated` : "Backup is already up to date";
-        new import_obsidian30.Notice(message, 5e3);
+        new import_obsidian28.Notice(message, 5e3);
         const warnings = result.errors.filter((e) => e.startsWith("Warning:"));
         for (const w of warnings) {
-          new import_obsidian30.Notice(w, 1e4);
+          new import_obsidian28.Notice(w, 1e4);
         }
       }
     } catch (error) {
@@ -7442,7 +7415,7 @@ var NoteFlarePlugin = class extends import_obsidian30.Plugin {
       await this.saveSettings();
       if (!background) {
         this.statusBar.setError(message);
-        new import_obsidian30.Notice(message, 8e3);
+        new import_obsidian28.Notice(message, 8e3);
       } else {
         console.error(`NoteFlare background backup failed: ${message}`);
       }
@@ -7455,7 +7428,7 @@ var NoteFlarePlugin = class extends import_obsidian30.Plugin {
     const site = this.getActiveSite();
     if (!this.settings.setupComplete || !site) {
       this.openSettingsTab();
-      new import_obsidian30.Notice("Add a site before publishing.");
+      new import_obsidian28.Notice("Add a site before publishing.");
       return;
     }
     if (this.publishInProgress[site.id]) return;
@@ -7474,7 +7447,7 @@ var NoteFlarePlugin = class extends import_obsidian30.Plugin {
       site.lastPublishError = message;
       site.isPublished = false;
       this.statusBar.setError(message);
-      new import_obsidian30.Notice(message, 8e3);
+      new import_obsidian28.Notice(message, 8e3);
       await this.saveSettings();
     } finally {
       this.publishInProgress[site.id] = false;
@@ -7485,7 +7458,7 @@ var NoteFlarePlugin = class extends import_obsidian30.Plugin {
     const site = this.getActiveSite();
     if (!this.settings.setupComplete || !site) {
       this.openSettingsTab();
-      new import_obsidian30.Notice("Add a site first.");
+      new import_obsidian28.Notice("Add a site first.");
       return;
     }
     const publisher = new Publisher(this.settings, site, this.app, (message) => {
@@ -7497,11 +7470,11 @@ var NoteFlarePlugin = class extends import_obsidian30.Plugin {
       site.isPublished = false;
       await this.saveSettings();
       this.updateStatusBar();
-      new import_obsidian30.Notice("Your site is now offline. You can publish again any time.");
+      new import_obsidian28.Notice("Your site is now offline. You can publish again any time.");
     } catch (err) {
       const message = this.toUserMessage(err, "Unpublish failed. Check your Cloudflare settings and try again.");
       this.statusBar.setError(message);
-      new import_obsidian30.Notice(message, 8e3);
+      new import_obsidian28.Notice(message, 8e3);
     }
   }
   getSecretStorage() {
@@ -7570,7 +7543,7 @@ var NoteFlarePlugin = class extends import_obsidian30.Plugin {
   updateRibbonIcon() {
     if (!this.ribbonEl) return;
     const live = this.isActiveLive();
-    (0, import_obsidian30.setIcon)(this.ribbonEl, live ? "cloud-check" : "cloud-upload");
+    (0, import_obsidian28.setIcon)(this.ribbonEl, live ? "cloud-check" : "cloud-upload");
     this.ribbonEl.setAttribute(
       "aria-label",
       live ? "NoteFlare: Unpublish site" : "NoteFlare: Publish site"
@@ -7604,13 +7577,13 @@ var NoteFlarePlugin = class extends import_obsidian30.Plugin {
     if (result.success) {
       this.statusBar.setLive(result.noteCount, site.siteUrl);
       const fixedNote = result.fixed > 0 ? ` (auto-fixed ${result.fixed} frontmatter issue${result.fixed === 1 ? "" : "s"})` : "";
-      new import_obsidian30.Notice(`Published ${result.noteCount} file${result.noteCount === 1 ? "" : "s"} to ${site.siteUrl}${fixedNote}`, 6e3);
+      new import_obsidian28.Notice(`Published ${result.noteCount} file${result.noteCount === 1 ? "" : "s"} to ${site.siteUrl}${fixedNote}`, 6e3);
       void this.fetchLiveStatus(site);
       return;
     }
     const firstError = (_b = result.errors[0]) != null ? _b : "Publishing failed. Review your setup and try again.";
     this.statusBar.setError(firstError);
-    new import_obsidian30.Notice(`Failed to publish: ${firstError}`, 8e3);
+    new import_obsidian28.Notice(`Failed to publish: ${firstError}`, 8e3);
   }
   /**
    * Fetch live GitHub status for the given site and cache it in `liveStatus`.

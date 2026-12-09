@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — NoteFlare</title>
+  <meta name="description" content="NoteFlare runs locally inside Obsidian with OS keychain token storage, zero analytics, and zero tracking." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.svg" alt="NoteFlare logo" width="32" height="32" />
+      <span>NoteFlare</span>
+      <span class="brand-pill">GPL-3.0</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="index.html">Overview</a>
+      <a href="index.html#story">Features</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="https://github.com/THANSHEER/obsidian-noteflare" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Privacy Policy</span>
+    <h1>Your vault stays yours. <em>Zero tracking.</em></h1>
+    <p class="lead">NoteFlare runs locally inside Obsidian with OS-native keychain encryption and zero telemetry or analytics.</p>
+    <div class="pill">Local-only · No analytics · No accounts · GPL-3.0 Open Source</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="policy-grid">
+      <article class="policy-card">
+        <span class="step-num">01</span>
+        <h3>OS Keychain Security</h3>
+        <p>Your GitHub and Cloudflare API tokens are encrypted using your operating system's native keychain via Obsidian's SecretStorage.</p>
+      </article>
+      <article class="policy-card">
+        <span class="step-num">02</span>
+        <h3>Direct Publishing &amp; Backup</h3>
+        <p>Notes are published only to the Cloudflare Workers/Pages or GitHub repositories you explicitly configure.</p>
+        <ul><li>Private local-authoritative vault backup</li><li>No third-party analytics</li><li>No hidden telemetry</li></ul>
+      </article>
+      <article class="policy-card">
+        <span class="step-num">03</span>
+        <h3>Public Release Notes Only</h3>
+        <p>When checking for release notes, NoteFlare only reads public release metadata from GitHub Releases.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-head">
+      <span class="eyebrow">Permissions</span>
+      <h2>Permission transparency</h2>
+      <p>Only the minimum access required for NoteFlare to publish and back up your notes.</p>
+    </header>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Vault read</h3>
+        <p>Reads only the Markdown notes and attachments within your selected publish or backup scope.</p>
+      </div>
+      <div class="card">
+        <h3>Network (user-configured)</h3>
+        <p>Connects to GitHub and Cloudflare endpoints you configure to deploy your site and sync backups.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="notice-box">
+      <h3>Open Source &amp; Verifiable</h3>
+      <p>NoteFlare is open source under the GPL-3.0 license. You can inspect the complete source code and report issues directly on <a href="https://github.com/THANSHEER/obsidian-noteflare/issues" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600;">GitHub Issues ↗</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>NoteFlare</strong> · Obsidian plugin · GPL-3.0 License
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Overview</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="sitemap.html">Sitemap</a>
+      <a href="sitemap.xml">sitemap.xml</a>
+      <a href="https://github.com/THANSHEER/obsidian-noteflare/issues/new" target="_blank" rel="noopener">Report Bug ↗</a>
+      <a href="https://github.com/THANSHEER/obsidian-noteflare" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
