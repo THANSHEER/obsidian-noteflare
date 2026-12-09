@@ -10,7 +10,7 @@
   [![GitHub stars](https://img.shields.io/github/stars/THANSHEER/obsidian-noteflare?style=for-the-badge&logo=github&color=yellow)](https://github.com/THANSHEER/obsidian-noteflare/stargazers)
   [![Obsidian Downloads](https://img.shields.io/badge/Obsidian-Community_Plugin-7A36F4?style=for-the-badge&logo=obsidian)](https://obsidian.md/plugins)
   [![License: GPL v3](https://img.shields.io/badge/License-GPL_v3-blue.svg?style=for-the-badge)](https://github.com/THANSHEER/obsidian-noteflare/blob/main/LICENSE)
-  [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-thanshi26-5F7FFF?style=for-the-badge&logo=buy-me-a-coffee&logoColor=FFDD00)](https://www.buymeacoffee.com/thanshi26)
+  [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Support-5F7FFF?style=for-the-badge&logo=buy-me-a-coffee&logoColor=FFDD00)](https://www.buymeacoffee.com/thanshi26)
 
   [Overview](#overview) • [Demos](#demos) • [Step-by-Step Publishing Guide](#step-by-step-publishing-guide) • [Key Features](#key-features) • [Installation](#installation) • [Support](#support)
 
