@@ -25,6 +25,7 @@ describe('WhatsNewModal', () => {
     expect(modal.titleEl.setText).toHaveBeenCalledWith('What’s new in NoteFlare');
     expect(modal.contentEl.addClass).toHaveBeenCalledWith('nf-whatsnew-modal');
     expect(modal.contentEl.createDiv).toHaveBeenCalled();
+    expect(modal.contentEl.createDiv).toHaveBeenCalledWith({ cls: 'nf-whatsnew-support-card' });
   });
 
   test('falls back gracefully to embedded changelog when release is null', () => {

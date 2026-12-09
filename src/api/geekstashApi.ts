@@ -1,7 +1,5 @@
 import { requestUrl } from 'obsidian';
 
-export const GEEKSTASH_ORIGIN = 'https://geekstash.dev';
-export const NOTEFLARE_SLUG = 'noteflare';
 export const NOTEFLARE_GITHUB_REPO = 'THANSHEER/obsidian-noteflare';
 
 export interface GitHubReleaseAsset {
@@ -75,28 +73,6 @@ export function releaseToNotes(release: GitHubRelease): GitHubReleaseNotes {
     assets: release.assets,
     rawRelease: release,
   };
-}
-
-/**
- * NoteFlare never talks to api.geekstash.dev or embeds Turnstile — the Geekstash
- * website owns those forms (Turnstile + submission). We only deep-link there.
- * See API.md for the full contract.
- */
-export function feedbackFormUrl(topic?: string): string {
-  const url = `${GEEKSTASH_ORIGIN}/${NOTEFLARE_SLUG}/feedback`;
-  return topic && topic !== 'general' ? `${url}?topic=${encodeURIComponent(topic)}` : url;
-}
-
-export function featureRequestFormUrl(): string {
-  return `${GEEKSTASH_ORIGIN}/${NOTEFLARE_SLUG}/feature-request`;
-}
-
-export function bugReportFormUrl(): string {
-  return `${GEEKSTASH_ORIGIN}/${NOTEFLARE_SLUG}/bug-report`;
-}
-
-export function uninstallFormUrl(): string {
-  return `${GEEKSTASH_ORIGIN}/${NOTEFLARE_SLUG}/uninstall`;
 }
 
 function matchesReleaseTag(version: string, tag: string | undefined): boolean {

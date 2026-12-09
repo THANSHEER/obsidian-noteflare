@@ -19,10 +19,14 @@ describe('renderSupportCard', () => {
         createdElements.push({ tag, options });
         return makeElMock();
       }),
-      createSpan: jest.fn((options?: any) => {
-        createdElements.push({ tag: 'span', options });
-        return makeElMock();
-      }),
+        createSpan: jest.fn((options?: any) => {
+          createdElements.push({ tag: 'span', options });
+          return makeElMock();
+        }),
+        createSvg: jest.fn((tag: string, options?: any) => {
+          createdElements.push({ tag, options });
+          return makeElMock();
+        }),
       addEventListener: jest.fn(),
     });
 
@@ -45,13 +49,17 @@ describe('renderSupportCard', () => {
     const hrefs = aElements.map(e => e.options?.href);
     expect(hrefs).toContain(`obsidian://show-plugin?id=${MERMAID_FLOW_PLUGIN_ID}`);
     expect(hrefs).toContain(`obsidian://show-plugin?id=${OMNICHAT_PLUGIN_ID}`);
-    expect(hrefs).toContain('https://ko-fi.com/P0R02009G7');
+    expect(hrefs).toContain('https://www.buymeacoffee.com/thanshi26');
+    expect(hrefs.some((href) => typeof href === 'string' && href.includes('ko-fi.com'))).toBe(false);
+    expect(hrefs).toContain('https://github.com/THANSHEER/obsidian-noteflare/issues/new');
+    expect(hrefs).toContain('https://github.com/THANSHEER/obsidian-noteflare/issues');
+    expect(hrefs.some((href) => typeof href === 'string' && href.includes('geekstash.dev'))).toBe(false);
     expect(hrefs).not.toContain('https://github.com/sponsors/THANSHEER');
 
-    // Verify official Ko-fi CDN image is used (kofi3.png — the real button)
+    // Verify official Buy Me a Coffee button-api image is used
     const imgElements = createdElements.filter(e => e.tag === 'img');
     const imgSrcs = imgElements.map(e => e.options?.attr?.src);
-    expect(imgSrcs.some(src => src?.includes('kofi3.png'))).toBe(true);
+    expect(imgSrcs.some(src => typeof src === 'string' && src.includes('img.buymeacoffee.com/button-api/'))).toBe(true);
   });
 });
 

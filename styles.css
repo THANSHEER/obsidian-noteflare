@@ -608,19 +608,64 @@ a.nf-github-star-button,
   opacity: 0.9;
 }
 
-a.nf-kofi-button,
-.nf-kofi-button {
+a.nf-bmc-img-btn,
+.nf-bmc-img-btn {
   display: inline-block;
-  padding: 8px 16px;
-  border-radius: 7px;
-  font-weight: 700;
-  font-size: 14px;
+  line-height: 0;
+  background: none;
+  border: none;
+  padding: 0;
   text-decoration: none;
   cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
-.nf-kofi-button:hover {
-  opacity: 0.85;
+a.nf-bmc-img-btn:hover,
+.nf-bmc-img-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.nf-bmc-img-btn img {
+  height: 36px;
+  width: auto;
+  display: block;
+  border: 0;
+}
+
+a.nf-bmc-button,
+.nf-bmc-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 10px;
+  border: 2px solid #000000;
+  background-color: #5F7FFF;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #000000;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+a.nf-bmc-button:hover,
+.nf-bmc-button:hover {
+  color: #ffffff;
+  opacity: 0.94;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.nf-bmc-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
 }
 
 .nf-uninstall-message {
@@ -861,51 +906,80 @@ a.nf-support-link:hover,
   letter-spacing: -0.01em;
 }
 
+.nf-hero-meta-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
 .nf-hero-version-badge {
   display: inline-block;
-  margin-top: 4px;
-  margin-bottom: 14px;
   padding: 2px 10px;
   font-size: 11.5px;
   font-weight: 600;
   border-radius: 9999px;
   background: var(--background-modifier-form-field);
   border: 1px solid var(--background-modifier-border);
+  color: var(--text-normal);
+}
+
+.nf-hero-date {
+  font-size: 11.5px;
   color: var(--text-muted);
 }
 
-a.nf-official-kofi-btn,
-.nf-official-kofi-btn {
-  display: inline-block;
-  line-height: 0;
-  background: none;
-  border: none;
-  padding: 0;
-  border-radius: 0;
-  box-shadow: none;
-  text-decoration: none;
-  cursor: pointer;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-a.nf-official-kofi-btn:hover,
-.nf-official-kofi-btn:hover {
-  opacity: 0.88;
-  transform: translateY(-1px);
+a.nf-hero-release-link,
+.nf-hero-release-link {
+  font-size: 11.5px;
+  color: var(--text-accent);
   text-decoration: none;
 }
 
+a.nf-hero-release-link:hover,
+.nf-hero-release-link:hover {
+  text-decoration: underline;
+}
 
-.nf-kofi-cup-icon {
-  display: inline-flex;
+.nf-whatsnew-support-card {
+  margin: 4px 0 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  text-align: center;
+}
+
+.nf-whatsnew-support-prompt {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.nf-whatsnew-support-actions {
+  display: flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.nf-kofi-cup-icon svg {
-  width: 16px;
-  height: 16px;
-  color: #ff5e5b;
+a.nf-whatsnew-issue-link,
+.nf-whatsnew-issue-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+a.nf-whatsnew-issue-link:hover,
+.nf-whatsnew-issue-link:hover {
+  color: var(--text-normal);
+  text-decoration: underline;
 }
 
 .nf-whatsnew-body {

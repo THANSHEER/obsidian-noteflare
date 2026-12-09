@@ -5,6 +5,12 @@
  */
 
 export const CHANGELOG_REGISTRY: Record<string, string> = {
+  '1.2.5': `### ✨ Changed
+- **GitHub Issues & Feedback**: Removed \`geekstash.dev\` form links and replaced bug reporting with direct GitHub Issues creation.
+- **Buy Me a Coffee Support**: Replaced Ko-fi and removed GitHub Sponsors across Settings, What's New, and plugin metadata.
+- **Improved What's New Modal**: Redesigned the post-update changelog layout with release notes first and a dedicated Buy Me a Coffee + GitHub Star support card below.
+- **GitHub Pages Site**: Replaced the \`site/\` landing page with the \`brief2motion\` template for NoteFlare and updated changelog, privacy, and sitemap pages.`,
+
   '1.2.4': `### ✨ Added
 - **Authentic Release Archives & SHA-256 Checksums**: Every release now packages official convenience archives (\`obsidian-noteflare-<version>.zip\` and \`noteflare-<version>.zip\`) along with cryptographic SHA-256 checksum files (\`.sha256\`), providing end-to-end tamper protection and integrity verification.
 - **In-Plugin Release Browser & Downloads**: Added an interactive version switcher to the What's New dialog, allowing users to browse past versions, download any release \`.zip\` directly, and view/copy verified SHA-256 checksums with 1-click.
